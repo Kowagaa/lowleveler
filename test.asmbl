@@ -1,0 +1,24 @@
+IN/
+CMP/ #89;
+JPE/ 20;
+CMP/ #78;
+JPE/ 10;
+END/
+
+
+
+LDM/ #66;
+OUT/
+LDM/ #89;
+OUT/
+LDM/ #69;
+OUT/
+END/
+
+
+
+LDM/ #72;
+OUT/
+LDM/ #73;
+OUT/
+END/
