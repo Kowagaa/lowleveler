@@ -1,5 +1,5 @@
 import linecache as lc
-
+from time import sleep
 registers = {
     "acc" : 0,
     "ix" : 0
@@ -11,9 +11,9 @@ pc = 0
 do_next = True
 do_exit = False
 
-debug = True #Enable for output of pc, registers["acc"] & registers["ix"] after each command
+debug = False #Enable for output of pc, registers["acc"] & registers["ix"] after each command
 
-filename = "test2.asmbl" #Edit this filename to change the file involved
+filename = "mult.asmbl" #Edit this filename to change the file involved
 
 #Values : 0
 #Memory locs : 1
@@ -174,7 +174,7 @@ def executeLine(tokens : tokenClass, line_num):
         case "CMP":
             if argsCheck(1, tokens):
                 if checkType(0, tokens, 0):
-                    if registers["acc"] == int(tokens.args[0][1]):
+                    if registers["acc"] == int(tokens.args[0][1][1:]):
                         comp = True
                     else:
                         comp = False
@@ -214,11 +214,11 @@ def executeLine(tokens : tokenClass, line_num):
 
         case "IN":
             if argsCheck(0, tokens):    
-             registers["acc"] = ord(input("Input :\n"))
+                registers["acc"] = int(input("Input :\n"))
 
         case "OUT":
             if argsCheck(0, tokens):
-                print("Output :\n" + chr(registers["acc"]))
+                print("Output :\n" + str(registers["acc"]))
 
         case "END":
             do_exit = True
@@ -230,6 +230,7 @@ while not(do_exit):
         print("EXECUTING : ", pc)
     line = tokeniseLine(lc.getline(filename, pc), pc)
     executeLine(line, pc)
+    lc.clearcache()
     if debug:
         print("ACC : ", registers["acc"], "\nIX : ", registers["ix"])
 

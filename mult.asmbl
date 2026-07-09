@@ -1,0 +1,23 @@
+IN/
+STO/ 20;
+IN/
+STO/ 21;
+LDM/ #0;
+STO/ 22;
+LDD/ 20;
+CMP/ #0;
+JPE/ 17;
+LDD/ 22;
+ADD/ 21;
+STO/ 22;
+LDD/ 20;
+DEC/ ACC;
+STO/ 20;
+JMP/ 8;
+LDD/ 22;
+OUT/ ACC;
+END/
+#4
+#5
+#5
+
